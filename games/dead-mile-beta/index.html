@@ -84,7 +84,7 @@ body.calm *{transition-duration:.05s!important;animation-duration:.05s!important
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="Dead Mile Beta game view"></canvas>
-<div id="gfx" hidden></div><div id="caps" aria-live="polite"></div><div id="cue"></div><script src="../shared/stamp.js" data-updated="2026-12-26 20:38 ET"></script>
+<div id="gfx" hidden></div><div id="caps" aria-live="polite"></div><div id="cue"></div><script src="../shared/stamp.js" data-updated="2026-12-26 20:41 ET"></script>
 
 <style>
 #load{position:fixed;inset:0;display:grid;place-content:center;gap:18px;background:#1a1112;z-index:9;transition:opacity .6s;padding:24px}
@@ -92,6 +92,7 @@ body.calm *{transition-duration:.05s!important;animation-duration:.05s!important
 #bar{height:14px;border-radius:7px;background:var(--green2);margin-top:14px;overflow:hidden}#bar i{display:block;height:100%;width:3%;background:var(--yellow);transition:width .2s}
 #loadt{margin:10px 0 0;font-size:16px}
 </style>
+<script>addEventListener("DOMContentLoaded",function(){var ok=false;try{ok=!!document.createElement("canvas").getContext("webgl2")}catch(e){}if(!ok){var t=document.getElementById("loadt");if(t)t.textContent="This browser cannot draw 3D (WebGL 2 is off or missing), so Dead Mile Beta cannot start here. Try the latest Chrome, Edge, Safari or Firefox with hardware acceleration on."}})</script>
 <div id="load"><div class="sign"><div><h2>Dead Mile <span class="beta">Beta</span></h2><div id="bar"><i></i></div><p id="loadt" role="status">Loading the 3D engine</p></div></div></div>
 
 <style>
