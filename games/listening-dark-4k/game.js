@@ -118,7 +118,7 @@ const Store = {
       v: 2,
       settings: {
         master: 0.8, music: 0.6, sfx: 0.85, amb: 0.7, uiVol: 0.6, muted: false, mono: false,
-        palette: 'bone', quality: 'high', bloom: true, grain: true, shake: true, reduceFlash: false, uiScale: 1, fps: false,
+        palette: 'bone', quality: 'low', bloom: true, grain: true, shake: true, reduceFlash: false, uiScale: 1, fps: false,
         hints: true, captions: true, exitHint: true,
         vibration: true, deadzone: 0.18, prompts: 'auto', touch: 'auto'
       },
@@ -2302,7 +2302,7 @@ const Input = {
     st.hush = !!(k.ShiftLeft || k.ShiftRight || this.pad.hush);
     this.pingLatch = false;
   },
-  rumble(ms, strong, weak) {
+  rumble(ms, strong, weak) {window.Rumble&&Rumble.phone(strong,ms);
     if (!Store.data.settings.vibration || !this.padObj) return;
     const a = this.padObj.vibrationActuator;
     try { if (a && a.playEffect) a.playEffect('dual-rumble', { startDelay: 0, duration: ms, strongMagnitude: strong, weakMagnitude: weak }).catch(() => {}); } catch (e) {}

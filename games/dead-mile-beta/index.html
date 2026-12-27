@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="dead-mile-beta" data-move="arrows" data-btn="Swap:KeyQ"></script>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="dead-mile-beta" data-move="arrows" data-btn="Swap:KeyQ" data-look="cap:1.1"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- Dead Mile Beta 0.9. Produced by Jack Orville Rose Jr -->
 <title>Dead Mile Beta</title>
@@ -26,7 +27,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .sign>div{border:3px solid var(--white);border-radius:12px;padding:16px 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../shared/truelight.js" data-look='{"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":70,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":70,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="modulepreload" href="./vendor/three.module.min.js">
@@ -1807,7 +1808,7 @@ function keyList(){return(IN==='pad'?[[gl(-1)+' or D-pad','Change lane, or turn 
 function legend(i=SCR.find(q=>$(q).classList.contains('on'))){const L=$('leg');L.classList.toggle('on',!!i);L.innerHTML=`<span>${gl(OK())} Select</span>`+(i==='menu'?(LIB?`<span>${gl(NO())} Back to library</span>`:''):`<span>${gl(NO())} ${i==='paused'?'Keep running':i==='over'?'Main menu':'Back'}</span>`)+(i==='panel'||i==='paused'?'':`<span>${gl(9)} ${i==='over'?'Run again':'Run'}</span>`)}
 function padNote(){const p=$('pst');p.hidden=padI<0;p.textContent=padI<0?'':padName+' ready';const c=$('cst');if(c)c.textContent=padErr?'Blocked by this browser here. Open the game in its own tab.':padI<0?'Not found. Press any button on it.':padName}
 function pads(){try{padErr=document.featurePolicy?.allowsFeature?.('gamepad')===false;return[...(navigator.getGamepads?.()||[])].filter(g=>g&&g.connected!==false)}catch{padErr=true;return[]}}
-function rumble(strong,weak,ms){if(IN!=='pad'||!save.set.rumble||padI<0)return;try{const g=pads().find(p=>p.index===padI),v=g?.vibrationActuator;if(v?.playEffect)v.playEffect('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:strong,weakMagnitude:weak})?.catch?.(()=>{});else g?.hapticActuators?.[0]?.pulse?.(Math.max(strong,weak),ms)}catch{}}
+function rumble(strong,weak,ms){window.Rumble&&Rumble.phone(strong,ms);if(IN!=='pad'||!save.set.rumble||padI<0)return;try{const g=pads().find(p=>p.index===padI),v=g?.vibrationActuator;if(v?.playEffect)v.playEffect('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:strong,weakMagnitude:weak})?.catch?.(()=>{});else g?.hapticActuators?.[0]?.pulse?.(Math.max(strong,weak),ms)}catch{}}
 function usePad(g){const fresh=g.index!==padI;padI=g.index;PT=/054c|playstation|dualshock|dualsense|^wireless controller/i.test(g.id)?'ps':/057e|nintendo|switch|joy-?con|pro controller/i.test(g.id)?'sw':'xb';padName=PT==='ps'?'PlayStation controller':PT==='sw'?'Nintendo controller':/xbox|xinput|045e/i.test(g.id)?'Xbox controller':'Controller';if(IN==='pad'){keys();legend()}else setIn('pad');padNote();return fresh}
 addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index!==padI)return;padI=-1;const live=G.st==='run'||G.st==='intro';if(live)pause(true);padNote();setIn(MOBILE?'touch':'key')});
 const GP={},RT={};
@@ -2011,7 +2012,7 @@ const MB={quick:'about 9 MB',medium:'about 11 MB',high:'about 11 MB',ultra:'abou
 function gpuGuess(){try{const c=document.createElement('canvas'),g=c.getContext('webgl2');if(!g)return{ok:false};const d=g.getExtension('WEBGL_debug_renderer_info'),r=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):'';const mx=g.getParameter(g.MAX_TEXTURE_SIZE);g.getExtension('WEBGL_lose_context')?.loseContext();return{ok:true,r:String(r),mx}}catch{return{ok:false}}}
 function chooser(){return new Promise(go=>{const gp=gpuGuess(),el=$('gfx'),prev=localStorage.getItem('deadmileB_boot');let rec='high';
  if(!gp.ok){$('loadt').textContent='This browser could not start WebGL 2, which Dead Mile needs. Try the latest Chrome, Edge, Safari or Firefox with hardware acceleration on.';$('load').hidden=false;return}
- if(MOBILE)rec='quick';else if(/intel|uhd|iris|swiftshader|llvmpipe|mali|adreno|powervr|apple gpu/i.test(gp.r))rec='medium';else if(screen.width*devicePixelRatio>=3800&&/nvidia|geforce|rtx|radeon rx|amd/i.test(gp.r))rec='ultra';
+ rec='quick';if(0&&/intel|uhd|iris|swiftshader|llvmpipe|mali|adreno|powervr|apple gpu/i.test(gp.r))rec='medium';else if(screen.width*devicePixelRatio>=3800&&/nvidia|geforce|rtx|radeon rx|amd/i.test(gp.r))rec='ultra';
  const failed=prev==='started';if(failed)rec='quick';const cur=presetOf();const last=failed?'quick':cur==='custom'?'custom':PRESETS[cur]&&localStorage.getItem('deadmileB')?cur:rec;
  const mine=presetOf()==='custom';if(!save.set.gfxask&&!failed){go(null);return}
  el.innerHTML=`<div class="gin"><h2>Dead Mile <span class="beta">Beta</span></h2><p class="gsub">${failed?'The last start did not reach the road, so Quick is picked for safety.':'Pick a graphics level. You can change it later in Settings.'}</p><div class="gl">`+
