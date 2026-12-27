@@ -1,0 +1,11 @@
+Dead Mile Beta 0.9 — licences
+Produced by Jack Orville Rose Jr
+
+Plush cast (people/*.bin, *_c.webp, *_n.jpg): modelled, painted and stitched in code for this Beta by tools/plush.py. No outside art. They replace the MakeHuman bodies of the first version.
+Music (audio/*.mp3): composed and rendered in code for this Beta by tools/music.py. No samples, no outside music. The Classic soundtrack and every sound effect are synthesised live by the game's own code.
+Cover, hero, icon, screenshots and menu pictures (art/): drawn by tools/art.py from the game's own plush models and road surfaces with a software renderer.
+Surfaces (surf/): photographs and scans released under CC0 1.0 by Poly Haven (https://polyhaven.com) and ambientCG (https://ambientcg.com), plus surfaces painted in code. See surf/LICENSES.txt.
+Letters (fonts/): Overpass, SIL Open Font License 1.1. See fonts/OFL.txt.
+three.js r170 (vendor/): MIT License. See vendor/LICENSE-three-r170.
+Shared scripts (../shared/): written for J@ck's Projects.
+Everything ships with the game; it loads nothing from other servers.
